@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://yks3a3yce353"]
+
+[ext_resource type="Texture2D" uid="uid://cq8c0wbkqr3np" path="res://bg.png" id="1_7jktm"]
+[ext_resource type="Script" uid="uid://d3wuqir085rsr" path="res://game.gd" id="1_ryrav"]
+[ext_resource type="PackedScene" uid="uid://esj1scftdp8k" path="res://player.tscn" id="3_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://cvl5e1k2k6m6d" path="res://column.tscn" id="4_fc0e3"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vef74"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_j5wjh"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ryrav"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_eow3j"]
+normal = Vector2(-1, 0)
+
+[node name="Game" type="Node2D" unique_id=226675075]
+script = ExtResource("1_ryrav")
+
+[node name="Bg" type="Sprite2D" parent="." unique_id=146451654]
+z_index = -20
+position = Vector2(64, 64)
+texture = ExtResource("1_7jktm")
+
+[node name="Player" parent="." unique_id=1745923177 instance=ExtResource("3_fc0e3")]
+position = Vector2(38, 82)
+
+[node name="Column" parent="." unique_id=1109016351 instance=ExtResource("4_fc0e3")]
+position = Vector2(87, 34)
+
+[node name="Column2" parent="." unique_id=1124511435 instance=ExtResource("4_fc0e3")]
+position = Vector2(87, 58)
+
+[node name="Column3" parent="." unique_id=2005893714 instance=ExtResource("4_fc0e3")]
+position = Vector2(51, 53)
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=237812522]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders" unique_id=809074627]
+shape = SubResource("WorldBoundaryShape2D_vef74")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Borders" unique_id=2109260028]
+shape = SubResource("WorldBoundaryShape2D_j5wjh")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Borders" unique_id=1399556071]
+position = Vector2(128, 128)
+shape = SubResource("WorldBoundaryShape2D_ryrav")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Borders" unique_id=999596860]
+position = Vector2(128, 128)
+shape = SubResource("WorldBoundaryShape2D_eow3j")
