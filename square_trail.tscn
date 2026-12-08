@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://fam41qbr2vjj"]
+
+[ext_resource type="Script" uid="uid://cx2yu54bm1nd3" path="res://square_trail.gd" id="1_3jcms"]
+
+[node name="SquareTrail" type="Node2D" unique_id=1917114423]
+script = ExtResource("1_3jcms")
+
+[node name="Square1" type="Polygon2D" parent="." unique_id=1667287577]
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[node name="Square2" type="Polygon2D" parent="." unique_id=78630667]
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[node name="ConnectorTop" type="Polygon2D" parent="." unique_id=1941992953]
+
+[node name="ConnectorRight" type="Polygon2D" parent="." unique_id=40899773]
+
+[node name="ConnectorBottom" type="Polygon2D" parent="." unique_id=881808409]
+
+[node name="ConnectorLeft" type="Polygon2D" parent="." unique_id=1875814674]

@@ -8,6 +8,8 @@
 size = Vector2(16, 16)
 
 [node name="Disc" type="CharacterBody2D" unique_id=1934608358 node_paths=PackedStringArray("visual", "collisions")]
+collision_layer = 2
+collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_y4gon")
 visual = NodePath("Visual")
@@ -25,4 +27,3 @@ texture = ExtResource("2_y4gon")
 [node name="Shadow" parent="Visual" unique_id=1269196839 node_paths=PackedStringArray("sprite") instance=ExtResource("3_3kgxp")]
 sprite = NodePath("../Disc")
 length = 4
-dynamic = true

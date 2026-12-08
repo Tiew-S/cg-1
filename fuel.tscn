@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bmi4semfn7wec"]
+
+[ext_resource type="Script" uid="uid://bwlw4qxcx1lah" path="res://fuel.gd" id="1_u4qh6"]
+[ext_resource type="Texture2D" uid="uid://xucjbaqlcfdg" path="res://fuel.png" id="2_ila7f"]
+[ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_3fscg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ryrav"]
+size = Vector2(10, 10)
+
+[node name="Fuel" type="Area2D" unique_id=1421255554]
+script = ExtResource("1_u4qh6")
+
+[node name="Fuel" type="Sprite2D" parent="." unique_id=1438093446]
+texture = ExtResource("2_ila7f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2033199395]
+shape = SubResource("RectangleShape2D_ryrav")
+
+[node name="Shadow" parent="." unique_id=1269196839 node_paths=PackedStringArray("sprite") instance=ExtResource("3_3fscg")]
+sprite = NodePath("../Fuel")
+length = 2

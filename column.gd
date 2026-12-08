@@ -2,11 +2,18 @@ extends Enemy
 
 @export var speed: int = 400;
 
-
 func _physics_process(delta: float) -> void:
 	velocity *= 0.02**delta
 	move_and_slide()
-
+	
+@export var square_trail: SquareTrail 
+@export var trail_length: int = 30;
+	
+func _process(delta: float) -> void:
+	if square_trail:
+		square_trail.set_second_square_position(square_trail.get_second_square_position() + -velocity * delta)
+		square_trail.set_second_square_position(square_trail.get_second_square_position() * 0.0002**delta)
+			
 func attack():
 	randomize()
 	if spawned && Global.game.player:
