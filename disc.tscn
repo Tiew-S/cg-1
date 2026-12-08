@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bd3vh3xxehnuk"]
+
+[ext_resource type="Script" uid="uid://dwr57ra0bo2rw" path="res://disc.gd" id="1_y4gon"]
+[ext_resource type="Texture2D" uid="uid://pk0b1ddjrtv7" path="res://disc.png" id="2_y4gon"]
+[ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_3kgxp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pi8hj"]
+size = Vector2(16, 16)
+
+[node name="Disc" type="CharacterBody2D" unique_id=1934608358 node_paths=PackedStringArray("visual", "collisions")]
+motion_mode = 1
+script = ExtResource("1_y4gon")
+visual = NodePath("Visual")
+collisions = [NodePath("CollisionShape2D")]
+metadata/_custom_type_script = "uid://bk8gjgdiauwms"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=545838814]
+shape = SubResource("RectangleShape2D_pi8hj")
+
+[node name="Visual" type="Node2D" parent="." unique_id=647152650]
+
+[node name="Disc" type="Sprite2D" parent="Visual" unique_id=255535523]
+texture = ExtResource("2_y4gon")
+
+[node name="Shadow" parent="Visual" unique_id=1269196839 node_paths=PackedStringArray("sprite") instance=ExtResource("3_3kgxp")]
+sprite = NodePath("../Disc")
+length = 4
+dynamic = true

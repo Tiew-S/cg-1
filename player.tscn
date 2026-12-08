@@ -3,12 +3,19 @@
 [ext_resource type="Script" uid="uid://bxhsnvfrtxrnm" path="res://player.gd" id="1_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://cce1eraoweuug" path="res://car_crash/car1.png" id="2_b26j0"]
 [ext_resource type="Texture2D" uid="uid://wcbvykxwx60p" path="res://player.png" id="2_hqtel"]
-[ext_resource type="Texture2D" uid="uid://dkjg4vi84uu13" path="res://car_crash/car2.png" id="3_n7ghd"]
 [ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_sweqy"]
 [ext_resource type="Texture2D" uid="uid://e1loksturxga" path="res://car_crash/car3.png" id="4_nvl01"]
-[ext_resource type="Texture2D" uid="uid://d4clawsntylmf" path="res://car_crash/car4.png" id="5_ivps1"]
 [ext_resource type="Texture2D" uid="uid://cs1g1s44tbobu" path="res://car_crash/car5.png" id="6_urp6f"]
 [ext_resource type="Texture2D" uid="uid://bgkqrf7oshp0m" path="res://car_crash/car6.png" id="7_bwjto"]
+[ext_resource type="Texture2D" uid="uid://bqi5tqsbjxxun" path="res://fuel_indicator/fuel1.png" id="8_u1c27"]
+[ext_resource type="Texture2D" uid="uid://mogxde8s4asw" path="res://fuel_indicator/fuel2.png" id="9_op7ga"]
+[ext_resource type="Texture2D" uid="uid://w712tetmtc2" path="res://fuel_indicator/fuel3.png" id="10_q13i1"]
+[ext_resource type="Texture2D" uid="uid://bw1nqlkfhyann" path="res://fuel_indicator/fuel4.png" id="11_pylmc"]
+[ext_resource type="Texture2D" uid="uid://wnfquef33ahg" path="res://fuel_indicator/fuel5.png" id="12_pbfsw"]
+[ext_resource type="Texture2D" uid="uid://bk8ba03dwl0k1" path="res://fuel_indicator/fuel6.png" id="13_5tmop"]
+[ext_resource type="Texture2D" uid="uid://c2db3e13x17sv" path="res://fuel_indicator/fuel7.png" id="14_7ahtn"]
+[ext_resource type="Texture2D" uid="uid://dko42g27on53l" path="res://fuel_indicator/fuel8.png" id="15_7lmhl"]
+[ext_resource type="Texture2D" uid="uid://b8ko23q7i81st" path="res://fuel_indicator/fuel9.png" id="16_dx0e4"]
 
 [sub_resource type="Gradient" id="Gradient_ryrav"]
 offsets = PackedFloat32Array(1)
@@ -25,7 +32,7 @@ initial_velocity_max = 30.0
 gravity = Vector3(0, 0, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fc0e3"]
-size = Vector2(8, 4)
+size = Vector2(6, 2)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_b26j0"]
 animations = [{
@@ -34,13 +41,7 @@ animations = [{
 "texture": ExtResource("2_b26j0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_n7ghd")
-}, {
-"duration": 1.0,
 "texture": ExtResource("4_nvl01")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_ivps1")
 }, {
 "duration": 1.0,
 "texture": ExtResource("6_urp6f")
@@ -53,6 +54,41 @@ animations = [{
 "speed": 24.0
 }, {
 "frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jm5j8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_u1c27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_op7ga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_q13i1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_pylmc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_pbfsw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_5tmop")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_7ahtn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_7lmhl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_dx0e4")
+}],
 "loop": 1,
 "name": &"default",
 "speed": 5.0
@@ -77,8 +113,14 @@ shape = SubResource("RectangleShape2D_fc0e3")
 [node name="Shadow" parent="." unique_id=1269196839 node_paths=PackedStringArray("sprite") instance=ExtResource("3_sweqy")]
 sprite = NodePath("../Sprite2D")
 length = 2
-dynamic = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1574750727]
+[node name="CarCrashAnimations" type="AnimatedSprite2D" parent="." unique_id=1574750727]
 visible = false
 sprite_frames = SubResource("SpriteFrames_b26j0")
+animation = &"crash"
+
+[node name="FuelIndicator" type="AnimatedSprite2D" parent="." unique_id=516971547]
+top_level = true
+sprite_frames = SubResource("SpriteFrames_jm5j8")
+frame = 8
+frame_progress = 0.46887434

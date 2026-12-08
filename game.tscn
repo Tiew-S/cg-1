@@ -3,7 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://cq8c0wbkqr3np" path="res://bg.png" id="1_7jktm"]
 [ext_resource type="Script" uid="uid://d3wuqir085rsr" path="res://game.gd" id="1_ryrav"]
 [ext_resource type="PackedScene" uid="uid://esj1scftdp8k" path="res://player.tscn" id="3_fc0e3"]
-[ext_resource type="PackedScene" uid="uid://cvl5e1k2k6m6d" path="res://column.tscn" id="4_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_feb5d"]
+[ext_resource type="Script" uid="uid://dfy37mll87uxu" path="res://borders.gd" id="4_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://xucjbaqlcfdg" path="res://fuel.png" id="5_7jktm"]
+[ext_resource type="Script" uid="uid://bwlw4qxcx1lah" path="res://fuel.gd" id="5_eow3j"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vef74"]
 normal = Vector2(1, 0)
@@ -16,6 +19,9 @@ normal = Vector2(0, 1)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_eow3j"]
 normal = Vector2(-1, 0)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ryrav"]
+size = Vector2(8, 8)
+
 [node name="Game" type="Node2D" unique_id=226675075]
 script = ExtResource("1_ryrav")
 
@@ -27,16 +33,9 @@ texture = ExtResource("1_7jktm")
 [node name="Player" parent="." unique_id=1745923177 instance=ExtResource("3_fc0e3")]
 position = Vector2(38, 82)
 
-[node name="Column" parent="." unique_id=1109016351 instance=ExtResource("4_fc0e3")]
-position = Vector2(87, 34)
-
-[node name="Column2" parent="." unique_id=1124511435 instance=ExtResource("4_fc0e3")]
-position = Vector2(87, 58)
-
-[node name="Column3" parent="." unique_id=2005893714 instance=ExtResource("4_fc0e3")]
-position = Vector2(51, 53)
-
 [node name="Borders" type="StaticBody2D" parent="." unique_id=237812522]
+visible = false
+script = ExtResource("4_fc0e3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Borders" unique_id=809074627]
 shape = SubResource("WorldBoundaryShape2D_vef74")
@@ -51,3 +50,21 @@ shape = SubResource("WorldBoundaryShape2D_ryrav")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Borders" unique_id=999596860]
 position = Vector2(128, 128)
 shape = SubResource("WorldBoundaryShape2D_eow3j")
+
+[node name="Fuel" type="Area2D" parent="." unique_id=868227203]
+position = Vector2(33, 21)
+script = ExtResource("5_eow3j")
+
+[node name="Fuel" type="Sprite2D" parent="Fuel" unique_id=1648663162]
+texture = ExtResource("5_7jktm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fuel" unique_id=640024196]
+shape = SubResource("RectangleShape2D_ryrav")
+
+[node name="Shadow" parent="Fuel" unique_id=1269196839 node_paths=PackedStringArray("sprite") instance=ExtResource("3_feb5d")]
+sprite = NodePath("../Fuel")
+length = 2
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=2129926786]
+wait_time = 15.0
+autostart = true
