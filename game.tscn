@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://yks3a3yce353"]
 
-[ext_resource type="Texture2D" uid="uid://cq8c0wbkqr3np" path="res://bg.png" id="1_7jktm"]
+[ext_resource type="Texture2D" uid="uid://cq8c0wbkqr3np" path="res://assets/other/bg.png" id="1_7jktm"]
 [ext_resource type="Script" uid="uid://d3wuqir085rsr" path="res://game.gd" id="1_ryrav"]
 [ext_resource type="PackedScene" uid="uid://esj1scftdp8k" path="res://player.tscn" id="3_fc0e3"]
 [ext_resource type="Script" uid="uid://dfy37mll87uxu" path="res://borders.gd" id="4_fc0e3"]
-[ext_resource type="PackedScene" uid="uid://bmi4semfn7wec" path="res://fuel.tscn" id="5_7jktm"]
+[ext_resource type="Script" uid="uid://0xkk22ryats6" path="res://camera.gd" id="6_ryrav"]
+[ext_resource type="Texture2D" uid="uid://bkgu2lmlbla78" path="res://assets/ui/game_over.png" id="7_eow3j"]
+[ext_resource type="FontFile" uid="uid://10d1f7ebuwv1" path="res://assets/ui/cg-1-num-font.fnt" id="8_j5wjh"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vef74"]
 normal = Vector2(1, 0)
@@ -17,8 +19,15 @@ normal = Vector2(0, 1)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_eow3j"]
 normal = Vector2(-1, 0)
 
-[node name="Game" type="Node2D" unique_id=226675075]
+[sub_resource type="LabelSettings" id="LabelSettings_dc30c"]
+font = ExtResource("8_j5wjh")
+font_size = 12
+font_color = Color(0.54509807, 0.60784316, 0.7058824, 1)
+
+[node name="Game" type="Node2D" unique_id=226675075 node_paths=PackedStringArray("player", "camera")]
 script = ExtResource("1_ryrav")
+player = NodePath("Player")
+camera = NodePath("Camera")
 
 [node name="Bg" type="Sprite2D" parent="." unique_id=146451654]
 z_index = -20
@@ -26,9 +35,9 @@ position = Vector2(64, 64)
 texture = ExtResource("1_7jktm")
 
 [node name="Player" parent="." unique_id=1745923177 instance=ExtResource("3_fc0e3")]
-position = Vector2(38, 82)
+position = Vector2(64, 64)
 
-[node name="Borders" type="StaticBody2D" parent="." unique_id=237812522]
+[node name="Borders" type="StaticBody2D" parent="." unique_id=237812522 groups=["Crashable"]]
 visible = false
 collision_layer = 4
 collision_mask = 7
@@ -48,10 +57,42 @@ shape = SubResource("WorldBoundaryShape2D_ryrav")
 position = Vector2(128, 128)
 shape = SubResource("WorldBoundaryShape2D_eow3j")
 
-[node name="Fuel" parent="." unique_id=1421255554 instance=ExtResource("5_7jktm")]
-position = Vector2(33, 21)
-collision_layer = 8
-
 [node name="SpawnTimer" type="Timer" parent="." unique_id=2129926786]
-wait_time = 12.0
+wait_time = 3.0
 autostart = true
+
+[node name="Camera" type="Camera2D" parent="." unique_id=830363661]
+position = Vector2(64, 64)
+script = ExtResource("6_ryrav")
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=1444240121]
+autostart = true
+
+[node name="GameOver" type="TextureButton" parent="." unique_id=1355478580]
+visible = false
+z_index = 20
+offset_right = 128.0
+offset_bottom = 128.0
+texture_normal = ExtResource("7_eow3j")
+texture_pressed = ExtResource("7_eow3j")
+texture_hover = ExtResource("7_eow3j")
+texture_disabled = ExtResource("7_eow3j")
+texture_focused = ExtResource("7_eow3j")
+
+[node name="ScoreLabel" type="Label" parent="GameOver" unique_id=452868560]
+layout_mode = 0
+offset_top = 47.0
+offset_right = 128.0
+offset_bottom = 70.0
+text = "30"
+label_settings = SubResource("LabelSettings_dc30c")
+horizontal_alignment = 1
+
+[node name="MoneyLabel" type="Label" parent="GameOver" unique_id=263520460]
+layout_mode = 0
+offset_top = 40.0
+offset_right = 128.0
+offset_bottom = 63.0
+text = "30"
+label_settings = SubResource("LabelSettings_dc30c")
+horizontal_alignment = 1

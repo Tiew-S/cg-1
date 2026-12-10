@@ -3,14 +3,14 @@ class_name Player
 
 var direction: Vector2 = Vector2.ZERO
 @export var speed: int = 70
+@export var increased_speed: int = 120
+var increased_speed_time_left: float = 0.
+var slowed_time_time_left: float = 0.
 var crashed: bool = false
 @export var fuel_max: float = 8.;
 @export var fuel: float = 8.:
 	set(new_fuel):
 		fuel = clamp(0, new_fuel, fuel_max)
-
-func _ready() -> void:
-	Global.game.player = self
 
 func move_toward_angle(from : float, to: float, delta : float):
 	# https://github.com/godotengine/godot-proposals/issues/2074
@@ -21,6 +21,13 @@ func move_toward_angle(from : float, to: float, delta : float):
 
 func _physics_process(delta: float) -> void:
 	fuel -= delta
+	increased_speed_time_left = max(0., increased_speed_time_left - delta)
+	slowed_time_time_left = max(0., slowed_time_time_left - delta)
+	
+	if slowed_time_time_left > 0.:
+		Engine.time_scale = 0.5
+	else:
+		Engine.time_scale = 1.0
 	
 	$FuelIndicator.frame = ceil(fuel)
 	$DustParticles.amount_ratio = velocity.length() / speed
@@ -40,7 +47,7 @@ func _physics_process(delta: float) -> void:
 				
 	if !crashed:
 		if fuel > 0.:
-			velocity = direction * speed
+			velocity = direction * (increased_speed if increased_speed_time_left > 0. else speed)
 		else:
 			velocity = Vector2.ZERO
 		rotation = move_toward_angle(rotation, direction.angle(), 50*delta)
@@ -49,11 +56,13 @@ func _physics_process(delta: float) -> void:
 	$FuelIndicator.global_position = self.global_position
 	for i in range(get_slide_collision_count()):
 		var collision = get_slide_collision(i)
-		var collider = collision.get_collider()
-		if collider is Enemy || collider is Borders:
+		var collider: Node2D = collision.get_collider()
+		if collider.is_in_group("Crashable"):
 			crash()
 
 func crash():
+	Global.game.camera.trauma = 3.0;
+	$CarCrashAnimations.global_position = self.global_position
 	$CarCrashAnimations.visible = true
 	$Sprite2D.visible = false
 	$Shadow.visible = false

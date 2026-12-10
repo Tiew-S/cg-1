@@ -1,0 +1,18 @@
+info face=calligro-custom size=12 unicode=1 bold=0 italic=0 stretchH=100 aa=100 padding=1,0,0,0 spacing=1,1
+common lineHeight=6 base=7 scaleW=28 scaleH=120 pages=1
+page id=0 file=cg-1-num-font.png
+chars count=13
+char id=48 x=0 y=0 width=3 height=5 xoffset=0 yoffset=0 xadvance=4 page=0 chnl=15
+char id=49 x=3 y=0 width=3 height=5 xoffset=0 yoffset=0 xadvance=4 page=0 chnl=15
+char id=50 x=6 y=0 width=3 height=5 xoffset=0 yoffset=0 xadvance=4 page=0 chnl=15
+char id=51 x=9 y=0 width=3 height=5 xoffset=0 yoffset=0 xadvance=4 page=0 chnl=15
+char id=52 x=12 y=0 width=3 height=5 xoffset=0 yoffset=0 xadvance=4 page=0 chnl=15
+char id=53 x=15 y=0 width=3 height=5 xoffset=0 yoffset=0 xadvance=4 page=0 chnl=15
+char id=54 x=18 y=0 width=3 height=5 xoffset=0 yoffset=0 xadvance=4 page=0 chnl=15
+char id=55 x=21 y=0 width=3 height=5 xoffset=0 yoffset=0 xadvance=4 page=0 chnl=15
+char id=56 x=24 y=0 width=3 height=5 xoffset=0 yoffset=0 xadvance=4 page=0 chnl=15
+char id=57 x=0 y=5 width=3 height=5 xoffset=0 yoffset=0 xadvance=4 page=0 chnl=15
+char id=36 x=3 y=5 width=3 height=5 xoffset=0 yoffset=0 xadvance=4 page=0 chnl=15
+char id=43 x=6 y=5 width=3 height=5 xoffset=0 yoffset=0 xadvance=4 page=0 chnl=15
+char id=32 x=9 y=5 width=3 height=5 xoffset=0 yoffset=0 xadvance=4 page=0 chnl=15
+kernings count=0

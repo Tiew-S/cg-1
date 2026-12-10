@@ -1,0 +1,298 @@
+[gd_scene format=3 uid="uid://bvpigxs58mogs"]
+
+[ext_resource type="Script" uid="uid://y6s5j2ptsyh1" path="res://victory_scene.gd" id="1_4quvn"]
+[ext_resource type="Texture2D" uid="uid://fs1t4mhg1mtv" path="res://assets/other/victory_anim/victory_anim1.png" id="2_gk7hx"]
+[ext_resource type="Texture2D" uid="uid://bfowh10423uga" path="res://assets/other/victory_anim/victory_anim2.png" id="3_d6mwt"]
+[ext_resource type="Texture2D" uid="uid://ctm21v542q88d" path="res://assets/other/victory_anim/victory_anim3.png" id="4_m0cqk"]
+[ext_resource type="Texture2D" uid="uid://hvvgla7bp760" path="res://assets/other/victory_anim/victory_anim4.png" id="5_si4qp"]
+[ext_resource type="Texture2D" uid="uid://b3m7qs8ppff10" path="res://assets/other/victory_anim/victory_anim5.png" id="6_0o6nu"]
+[ext_resource type="Texture2D" uid="uid://cg0uirg0l1t0c" path="res://assets/other/victory_anim/victory_anim6.png" id="7_chls0"]
+[ext_resource type="Texture2D" uid="uid://bp8rxhke6i1rs" path="res://assets/other/victory_anim/victory_anim7.png" id="8_g6gm2"]
+[ext_resource type="Texture2D" uid="uid://bioexd5qunrui" path="res://assets/other/victory_anim/victory_anim8.png" id="9_25ioj"]
+[ext_resource type="Texture2D" uid="uid://d35t85ab4hx86" path="res://assets/other/victory_anim/victory_anim9.png" id="10_gcclc"]
+[ext_resource type="Texture2D" uid="uid://bakxpuycuyl5c" path="res://assets/other/victory_anim/victory_anim10.png" id="11_yvyb1"]
+[ext_resource type="Texture2D" uid="uid://fy3uvykv0dvl" path="res://assets/other/victory_anim/victory_anim11.png" id="12_5s6wg"]
+[ext_resource type="Texture2D" uid="uid://ddvy1yfybddl5" path="res://assets/other/victory_anim/victory_anim12.png" id="13_1f8b5"]
+[ext_resource type="Texture2D" uid="uid://bsy02lkwanywm" path="res://assets/other/victory_anim/victory_anim13.png" id="14_3umga"]
+[ext_resource type="Texture2D" uid="uid://c7agul1avj25n" path="res://assets/other/victory_anim/victory_anim14.png" id="15_00pik"]
+[ext_resource type="Texture2D" uid="uid://nhjo0wmk4qhc" path="res://assets/other/victory_anim/victory_anim15.png" id="16_1u6wa"]
+[ext_resource type="Texture2D" uid="uid://bfc0atipiri3a" path="res://assets/other/victory_anim/victory_anim16.png" id="17_yp8ay"]
+[ext_resource type="Texture2D" uid="uid://gxrw08iuhf2j" path="res://assets/other/victory_anim/victory_anim17.png" id="18_rd7nw"]
+[ext_resource type="Texture2D" uid="uid://chuqa7j3b2on3" path="res://assets/other/victory_anim/victory_anim18.png" id="19_0i0nu"]
+[ext_resource type="Texture2D" uid="uid://ewd7fwxc7hxm" path="res://assets/other/victory_anim/victory_anim19.png" id="20_5em6d"]
+[ext_resource type="Texture2D" uid="uid://dv6c4mrswwak2" path="res://assets/other/victory_anim/victory_anim20.png" id="21_bbmnb"]
+[ext_resource type="Texture2D" uid="uid://1brjkk0apesj" path="res://assets/other/victory_anim/victory_anim21.png" id="22_msbu3"]
+[ext_resource type="Texture2D" uid="uid://b6mi37kv2agjl" path="res://assets/other/victory_anim/victory_anim22.png" id="23_mfwrw"]
+[ext_resource type="Texture2D" uid="uid://csk5xwtwepixm" path="res://assets/other/victory_anim/victory_anim23.png" id="24_q0isp"]
+[ext_resource type="Texture2D" uid="uid://dqm7d6eq3rl3r" path="res://assets/other/victory_anim/victory_anim24.png" id="25_i021m"]
+[ext_resource type="Texture2D" uid="uid://c5ewd6akm2elw" path="res://assets/other/victory_anim/victory_anim25.png" id="26_rj76s"]
+[ext_resource type="Texture2D" uid="uid://b74lploclq8iw" path="res://assets/other/victory_anim/victory_anim26.png" id="27_kgti2"]
+[ext_resource type="Texture2D" uid="uid://bmfk1lskatnix" path="res://assets/other/victory_anim/victory_anim27.png" id="28_ar545"]
+[ext_resource type="Texture2D" uid="uid://s3s5q4ps62u2" path="res://assets/other/victory_anim/victory_anim28.png" id="29_o6gob"]
+[ext_resource type="Texture2D" uid="uid://b8kfks1oqnr4x" path="res://assets/other/victory_anim/victory_anim29.png" id="30_ugmxi"]
+[ext_resource type="Texture2D" uid="uid://bqakw5ik52g73" path="res://assets/other/victory_anim/victory_anim30.png" id="31_i1sb7"]
+[ext_resource type="Texture2D" uid="uid://bs67bif16u3fv" path="res://assets/other/victory_anim/victory_anim31.png" id="32_7606t"]
+[ext_resource type="Texture2D" uid="uid://dld67tfxyvc8b" path="res://assets/other/victory_anim/victory_anim32.png" id="33_3k7ck"]
+[ext_resource type="Texture2D" uid="uid://bxuh5p6d0w832" path="res://assets/other/victory_anim/victory_anim33.png" id="34_vghms"]
+[ext_resource type="Texture2D" uid="uid://dotmx2topvwpd" path="res://assets/other/victory_anim/victory_anim34.png" id="35_63ja6"]
+[ext_resource type="Texture2D" uid="uid://gjar5f6nd1un" path="res://assets/other/victory_anim/victory_anim35.png" id="36_0gjlh"]
+[ext_resource type="Texture2D" uid="uid://cgrbrvxgf3ssf" path="res://assets/other/victory_anim/victory_anim36.png" id="37_loa2c"]
+[ext_resource type="Texture2D" uid="uid://cpg8pkfoux7oo" path="res://assets/other/victory_anim/victory_anim37.png" id="38_m7sue"]
+[ext_resource type="Texture2D" uid="uid://wwy0bixg1024" path="res://assets/other/victory_anim/victory_anim38.png" id="39_q4idh"]
+[ext_resource type="Texture2D" uid="uid://cprxldyneq6go" path="res://assets/other/victory_anim/victory_anim39.png" id="40_3rmws"]
+[ext_resource type="Texture2D" uid="uid://cnqgnsxoyv1jg" path="res://assets/other/victory_anim/victory_anim40.png" id="41_r5ycf"]
+[ext_resource type="Texture2D" uid="uid://ct0qxki0houed" path="res://assets/other/victory_anim/victory_anim41.png" id="42_lea56"]
+[ext_resource type="Texture2D" uid="uid://j3nwqrtfe2am" path="res://assets/other/victory_anim/victory_anim42.png" id="43_n60uu"]
+[ext_resource type="Texture2D" uid="uid://bykgq56n2s4lm" path="res://assets/other/victory_anim/victory_anim43.png" id="44_8s3ba"]
+[ext_resource type="Texture2D" uid="uid://db6sx088jckg2" path="res://assets/other/victory_anim/victory_anim44.png" id="45_okhhr"]
+[ext_resource type="Texture2D" uid="uid://dlb8u4hj0m4td" path="res://assets/other/victory_anim/victory_anim45.png" id="46_h2e8x"]
+[ext_resource type="Texture2D" uid="uid://ofoujc1uajll" path="res://assets/other/victory_anim/victory_anim46.png" id="47_pqpkj"]
+[ext_resource type="Texture2D" uid="uid://b34d44iasr1xk" path="res://assets/other/victory_anim/victory_anim47.png" id="48_qbasa"]
+[ext_resource type="Texture2D" uid="uid://cuix65vwafy72" path="res://assets/other/victory_anim/victory_anim48.png" id="49_i116d"]
+[ext_resource type="Texture2D" uid="uid://bc288qbt54m3w" path="res://assets/other/victory_anim/victory_anim49.png" id="50_c2lan"]
+[ext_resource type="Texture2D" uid="uid://bhj0v5sugy6if" path="res://assets/other/victory_anim/victory_anim50.png" id="51_xwqt5"]
+[ext_resource type="Texture2D" uid="uid://h48ikid2koae" path="res://assets/other/victory_anim/victory_anim51.png" id="52_yf1qa"]
+[ext_resource type="Texture2D" uid="uid://b0o2ltmudfle6" path="res://assets/other/victory_anim/victory_anim52.png" id="53_j1pup"]
+[ext_resource type="Texture2D" uid="uid://b1ix3mx6t202a" path="res://assets/other/victory_anim/victory_anim53.png" id="54_gb0ih"]
+[ext_resource type="Texture2D" uid="uid://casqo8cton8m" path="res://assets/other/victory_anim/victory_anim54.png" id="55_06yyy"]
+[ext_resource type="Texture2D" uid="uid://cfvj0fvhnuhca" path="res://assets/other/victory_anim/victory_anim55.png" id="56_nfn5u"]
+[ext_resource type="Texture2D" uid="uid://c1ox4ucfjgaig" path="res://assets/other/victory_anim/victory_anim56.png" id="57_hu7rn"]
+[ext_resource type="Texture2D" uid="uid://nc0x2s2d118q" path="res://assets/other/victory_anim/victory_anim57.png" id="58_t4q2e"]
+[ext_resource type="Texture2D" uid="uid://be0smu2u0a17s" path="res://assets/other/victory_anim/victory_anim58.png" id="59_6gis0"]
+[ext_resource type="Texture2D" uid="uid://dgjc7fqu6jquq" path="res://assets/other/victory_anim/victory_anim59.png" id="60_yvyb1"]
+[ext_resource type="Texture2D" uid="uid://dcaql3te148r0" path="res://assets/other/victory_anim/victory_anim60.png" id="61_5s6wg"]
+[ext_resource type="Texture2D" uid="uid://d46tshfxd60" path="res://assets/other/victory_anim/victory_anim61.png" id="62_1f8b5"]
+[ext_resource type="Texture2D" uid="uid://c4nhhets1pgok" path="res://assets/other/victory_anim/victory_anim62.png" id="63_3umga"]
+[ext_resource type="Texture2D" uid="uid://cwifu4fevvsp2" path="res://assets/other/victory_anim/victory_anim63.png" id="64_00pik"]
+[ext_resource type="Texture2D" uid="uid://780ck3cv1ek7" path="res://assets/other/victory_anim/victory_anim64.png" id="65_1u6wa"]
+[ext_resource type="Texture2D" uid="uid://dg1teg8m0v2h7" path="res://assets/other/victory_anim/victory_anim65.png" id="66_yp8ay"]
+[ext_resource type="Texture2D" uid="uid://yyq6yixf1n2p" path="res://assets/other/victory_anim/victory_anim66.png" id="67_rd7nw"]
+[ext_resource type="Texture2D" uid="uid://bxsj7paevvmb8" path="res://assets/other/victory_anim/victory_anim67.png" id="68_0i0nu"]
+[ext_resource type="Texture2D" uid="uid://srfrchdgkjwk" path="res://assets/other/victory_anim/victory_anim68.png" id="69_5em6d"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8l7ad"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gk7hx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_d6mwt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_m0cqk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_si4qp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0o6nu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_chls0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_g6gm2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_25ioj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_gcclc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_yvyb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_5s6wg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_1f8b5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_3umga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_00pik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_1u6wa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_yp8ay")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_rd7nw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_0i0nu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_5em6d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_bbmnb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_msbu3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_mfwrw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_q0isp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_i021m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_rj76s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_kgti2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_ar545")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_o6gob")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_ugmxi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_i1sb7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_7606t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_3k7ck")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_vghms")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_63ja6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_0gjlh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_loa2c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_m7sue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_q4idh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_3rmws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_r5ycf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_lea56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_n60uu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_8s3ba")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_okhhr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_h2e8x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_pqpkj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_qbasa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_i116d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_c2lan")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_xwqt5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_yf1qa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_j1pup")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_gb0ih")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_06yyy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_nfn5u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_hu7rn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_t4q2e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_6gis0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_yvyb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_5s6wg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_1f8b5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_3umga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_00pik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_1u6wa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_yp8ay")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_rd7nw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_0i0nu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_5em6d")
+}],
+"loop": 0,
+"name": &"victory",
+"speed": 24.0
+}]
+
+[node name="VictoryScene" type="Node2D" unique_id=404237841]
+script = ExtResource("1_4quvn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=996745477]
+sprite_frames = SubResource("SpriteFrames_8l7ad")
+animation = &"victory"
+frame = 67
+frame_progress = 1.0
+centered = false

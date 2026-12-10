@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c2mja6i825dnw"]
+
+[ext_resource type="Texture2D" uid="uid://re2p6uouvnvr" path="res://assets/other/main_menu_bg.png" id="1_7vrkn"]
+[ext_resource type="Script" uid="uid://0epsccuar1c3" path="res://main_menu.gd" id="1_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://qgswwdxnxhpd" path="res://assets/ui/play_button.png" id="2_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://cqf1plfjqi05y" path="res://assets/other/main_menu_trophy.png" id="4_jix8l"]
+
+[node name="MainMenu" type="Node2D" unique_id=1529330036]
+script = ExtResource("1_fu7sn")
+
+[node name="MainMenuBg" type="Sprite2D" parent="." unique_id=288171704]
+position = Vector2(64, 64)
+texture = ExtResource("1_7vrkn")
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=245607134]
+offset_left = 3.0
+offset_top = 15.0
+offset_right = 34.0
+offset_bottom = 27.0
+texture_normal = ExtResource("2_fu7sn")
+texture_pressed = ExtResource("2_fu7sn")
+texture_hover = ExtResource("2_fu7sn")
+texture_disabled = ExtResource("2_fu7sn")
+texture_focused = ExtResource("2_fu7sn")
+
+[node name="MainMenuTrophy" type="Sprite2D" parent="." unique_id=1588665093]
+position = Vector2(108, 47)
+texture = ExtResource("4_jix8l")

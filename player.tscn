@@ -1,21 +1,21 @@
 [gd_scene format=3 uid="uid://esj1scftdp8k"]
 
 [ext_resource type="Script" uid="uid://bxhsnvfrtxrnm" path="res://player.gd" id="1_i3pqv"]
-[ext_resource type="Texture2D" uid="uid://cce1eraoweuug" path="res://car_crash/car1.png" id="2_b26j0"]
-[ext_resource type="Texture2D" uid="uid://wcbvykxwx60p" path="res://player.png" id="2_hqtel"]
+[ext_resource type="Texture2D" uid="uid://cce1eraoweuug" path="res://assets/player/car_crash/car1.png" id="2_b26j0"]
+[ext_resource type="Texture2D" uid="uid://wcbvykxwx60p" path="res://assets/player/player.png" id="2_hqtel"]
 [ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_sweqy"]
-[ext_resource type="Texture2D" uid="uid://e1loksturxga" path="res://car_crash/car3.png" id="4_nvl01"]
-[ext_resource type="Texture2D" uid="uid://cs1g1s44tbobu" path="res://car_crash/car5.png" id="6_urp6f"]
-[ext_resource type="Texture2D" uid="uid://bgkqrf7oshp0m" path="res://car_crash/car6.png" id="7_bwjto"]
-[ext_resource type="Texture2D" uid="uid://bqi5tqsbjxxun" path="res://fuel_indicator/fuel1.png" id="8_u1c27"]
-[ext_resource type="Texture2D" uid="uid://mogxde8s4asw" path="res://fuel_indicator/fuel2.png" id="9_op7ga"]
-[ext_resource type="Texture2D" uid="uid://w712tetmtc2" path="res://fuel_indicator/fuel3.png" id="10_q13i1"]
-[ext_resource type="Texture2D" uid="uid://bw1nqlkfhyann" path="res://fuel_indicator/fuel4.png" id="11_pylmc"]
-[ext_resource type="Texture2D" uid="uid://wnfquef33ahg" path="res://fuel_indicator/fuel5.png" id="12_pbfsw"]
-[ext_resource type="Texture2D" uid="uid://bk8ba03dwl0k1" path="res://fuel_indicator/fuel6.png" id="13_5tmop"]
-[ext_resource type="Texture2D" uid="uid://c2db3e13x17sv" path="res://fuel_indicator/fuel7.png" id="14_7ahtn"]
-[ext_resource type="Texture2D" uid="uid://dko42g27on53l" path="res://fuel_indicator/fuel8.png" id="15_7lmhl"]
-[ext_resource type="Texture2D" uid="uid://b8ko23q7i81st" path="res://fuel_indicator/fuel9.png" id="16_dx0e4"]
+[ext_resource type="Texture2D" uid="uid://e1loksturxga" path="res://assets/player/car_crash/car3.png" id="4_nvl01"]
+[ext_resource type="Texture2D" uid="uid://cs1g1s44tbobu" path="res://assets/player/car_crash/car5.png" id="6_urp6f"]
+[ext_resource type="Texture2D" uid="uid://bgkqrf7oshp0m" path="res://assets/player/car_crash/car6.png" id="7_bwjto"]
+[ext_resource type="Texture2D" uid="uid://bqi5tqsbjxxun" path="res://assets/player/fuel_indicator/fuel1.png" id="8_u1c27"]
+[ext_resource type="Texture2D" uid="uid://mogxde8s4asw" path="res://assets/player/fuel_indicator/fuel2.png" id="9_op7ga"]
+[ext_resource type="Texture2D" uid="uid://w712tetmtc2" path="res://assets/player/fuel_indicator/fuel3.png" id="10_q13i1"]
+[ext_resource type="Texture2D" uid="uid://bw1nqlkfhyann" path="res://assets/player/fuel_indicator/fuel4.png" id="11_pylmc"]
+[ext_resource type="Texture2D" uid="uid://wnfquef33ahg" path="res://assets/player/fuel_indicator/fuel5.png" id="12_pbfsw"]
+[ext_resource type="Texture2D" uid="uid://bk8ba03dwl0k1" path="res://assets/player/fuel_indicator/fuel6.png" id="13_5tmop"]
+[ext_resource type="Texture2D" uid="uid://c2db3e13x17sv" path="res://assets/player/fuel_indicator/fuel7.png" id="14_7ahtn"]
+[ext_resource type="Texture2D" uid="uid://dko42g27on53l" path="res://assets/player/fuel_indicator/fuel8.png" id="15_7lmhl"]
+[ext_resource type="Texture2D" uid="uid://b8ko23q7i81st" path="res://assets/player/fuel_indicator/fuel9.png" id="16_dx0e4"]
 
 [sub_resource type="Gradient" id="Gradient_ryrav"]
 offsets = PackedFloat32Array(1)
@@ -95,7 +95,7 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=1745923177]
-collision_mask = 11
+collision_mask = 15
 motion_mode = 1
 script = ExtResource("1_i3pqv")
 
@@ -117,6 +117,7 @@ length = 2
 
 [node name="CarCrashAnimations" type="AnimatedSprite2D" parent="." unique_id=1574750727]
 visible = false
+top_level = true
 sprite_frames = SubResource("SpriteFrames_b26j0")
 animation = &"crash"
 

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dru51qesbtg4n"]
+
+[ext_resource type="Script" uid="uid://nlpbbmkhc6sq" path="res://slow_time.gd" id="1_o418c"]
+[ext_resource type="Texture2D" uid="uid://q1v1nug25ss" path="res://assets/items/slow_time.png" id="2_o418c"]
+[ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_foumn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57mgv"]
+size = Vector2(10, 10)
+
+[node name="SlowTime" type="Area2D" unique_id=1361809257]
+script = ExtResource("1_o418c")
+score = 30
+delay = 20.0
+metadata/_custom_type_script = "uid://btyk485o4tvyh"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1087535507]
+texture = ExtResource("2_o418c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1971882170]
+shape = SubResource("RectangleShape2D_57mgv")
+
+[node name="Shadow" parent="." unique_id=1269196839 node_paths=PackedStringArray("sprite") instance=ExtResource("3_foumn")]
+sprite = NodePath("../Sprite2D")
+length = 2

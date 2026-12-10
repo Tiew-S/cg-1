@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://rqqjdx2aw248"]
+
+[ext_resource type="FontFile" uid="uid://10d1f7ebuwv1" path="res://assets/ui/cg-1-num-font.fnt" id="1_5a7tw"]
+[ext_resource type="Script" uid="uid://durlf2cf30t58" path="res://game_lobby.gd" id="1_b4qq5"]
+[ext_resource type="Texture2D" uid="uid://qgswwdxnxhpd" path="res://assets/ui/play_button.png" id="2_cin8x"]
+[ext_resource type="Texture2D" uid="uid://b68y5k6kh4ls5" path="res://assets/ui/coin.png" id="4_b81gw"]
+[ext_resource type="PackedScene" uid="uid://db8u2ntn0srik" path="res://buy_item_entry.tscn" id="5_vnjb5"]
+[ext_resource type="Texture2D" uid="uid://xucjbaqlcfdg" path="res://assets/items/fuel.png" id="6_8xydk"]
+[ext_resource type="Texture2D" uid="uid://dfq81x8kvyiub" path="res://assets/items/speed.png" id="6_keblg"]
+[ext_resource type="Texture2D" uid="uid://q1v1nug25ss" path="res://assets/items/slow_time.png" id="7_8xydk"]
+[ext_resource type="Texture2D" uid="uid://b82245hfdn0r8" path="res://assets/other/trophy.png" id="9_sr443"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v0l8g"]
+font = ExtResource("1_5a7tw")
+font_size = 12
+font_color = Color(0.99607843, 0.68235296, 0.20392157, 1)
+
+[node name="GameLobby" type="Node2D" unique_id=809914513]
+script = ExtResource("1_b4qq5")
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=336143515]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 36.0
+offset_bottom = 17.0
+texture_normal = ExtResource("2_cin8x")
+texture_pressed = ExtResource("2_cin8x")
+texture_hover = ExtResource("2_cin8x")
+texture_disabled = ExtResource("2_cin8x")
+texture_focused = ExtResource("2_cin8x")
+metadata/_edit_use_anchors_ = true
+
+[node name="MoneyLabel" type="Label" parent="." unique_id=1687918630]
+offset_left = 24.0
+offset_top = 72.0
+offset_right = 116.0
+offset_bottom = 79.0
+text = "53564"
+label_settings = SubResource("LabelSettings_v0l8g")
+horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Coin" type="Sprite2D" parent="." unique_id=1301597475]
+position = Vector2(117, 73)
+texture = ExtResource("4_b81gw")
+centered = false
+
+[node name="BuyItemEntry" parent="." unique_id=1091219122 instance=ExtResource("5_vnjb5")]
+position = Vector2(120, 82)
+price = 25
+item_texture = ExtResource("6_keblg")
+item_path = "res://speed.tscn"
+
+[node name="BuyItemEntry2" parent="." unique_id=757279413 instance=ExtResource("5_vnjb5")]
+position = Vector2(120, 93)
+price = 150
+item_texture = ExtResource("7_8xydk")
+item_path = "res://slow_time.tscn"
+
+[node name="BuyItemEntry3" parent="." unique_id=1923730719 instance=ExtResource("5_vnjb5")]
+position = Vector2(120, 104)
+price = 400
+item_texture = ExtResource("6_8xydk")
+item_path = "res://fuel.tscn"
+
+[node name="BuyItemEntry4" parent="." unique_id=2095841486 instance=ExtResource("5_vnjb5")]
+position = Vector2(120, 115)
+price = 500
+item_texture = ExtResource("9_sr443")
+item_path = "res://trophy.tscn"
+
+[node name="Line2D" type="Line2D" parent="." unique_id=476876659]
+position = Vector2(120, 79)
+points = PackedVector2Array(0, 0, -41, 0)
+width = 1.0
+default_color = Color(0.99607843, 0.68235296, 0.20392157, 1)

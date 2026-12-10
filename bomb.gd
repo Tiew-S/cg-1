@@ -1,10 +1,16 @@
 extends Enemy
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
+var exploded_flag: bool = false;
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if spawned && !exploded_flag:
+		exploded_flag = true
+		$AnimationPlayer.play("explode")
+		$AnimationPlayer.animation_finished.connect(func(__): queue_free())
+		await get_tree().create_timer(1.0).timeout
+		Global.game.camera.trauma = 3.0;
+
+	for b in $ExplosionArea.get_overlapping_bodies():
+		if b is Player:
+			b.crash()

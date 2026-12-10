@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://c70ytg6yfakw8"]
+
+[ext_resource type="Script" uid="uid://cfcfv2cqyj62o" path="res://trophy.gd" id="1_5eag2"]
+[ext_resource type="Texture2D" uid="uid://b82245hfdn0r8" path="res://assets/other/trophy.png" id="2_avtcd"]
+[ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_6da33"]
+[ext_resource type="Texture2D" uid="uid://c1fr2yshq5jpr" path="res://assets/enemy/pebble.png" id="4_fn5hd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m7lst"]
+size = Vector2(8, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxi2w"]
+size = Vector2(8, 8)
+
+[sub_resource type="Curve2D" id="Curve2D_5eag2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 16, 16, 0, 0, 0, 0, 16, -16, 0, 0, 0, 0, -16, -16, 0, 0, 0, 0, -16, 16, 0, 0, 0, 0, 16, 16)
+}
+point_count = 5
+
+[node name="Trophy" type="Area2D" unique_id=1353615667]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_5eag2")
+pebble_speed = null
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=797204036]
+texture = ExtResource("2_avtcd")
+
+[node name="Shadow" parent="." unique_id=1269196839 node_paths=PackedStringArray("sprite") instance=ExtResource("3_6da33")]
+sprite = NodePath("../Sprite2D")
+length = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1157491074]
+shape = SubResource("RectangleShape2D_m7lst")
+
+[node name="Pebble" type="AnimatableBody2D" parent="." unique_id=954642235 groups=["Crashable"]]
+position = Vector2(-16, -16)
+collision_layer = 2
+collision_mask = 7
+
+[node name="Pebble" type="Sprite2D" parent="Pebble" unique_id=2045575285]
+texture = ExtResource("4_fn5hd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pebble" unique_id=1025092053]
+shape = SubResource("RectangleShape2D_nxi2w")
+
+[node name="Shadow" parent="Pebble" unique_id=34556413 node_paths=PackedStringArray("sprite") instance=ExtResource("3_6da33")]
+sprite = NodePath("../Pebble")
+length = 4
+
+[node name="Pebble2" type="AnimatableBody2D" parent="." unique_id=1303693680 groups=["Crashable"]]
+position = Vector2(-16, -16)
+collision_layer = 2
+collision_mask = 7
+
+[node name="Pebble" type="Sprite2D" parent="Pebble2" unique_id=252816974]
+texture = ExtResource("4_fn5hd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pebble2" unique_id=1799097159]
+shape = SubResource("RectangleShape2D_nxi2w")
+
+[node name="Shadow" parent="Pebble2" unique_id=1969441885 node_paths=PackedStringArray("sprite") instance=ExtResource("3_6da33")]
+sprite = NodePath("../Pebble")
+length = 4
+
+[node name="Pebble3" type="AnimatableBody2D" parent="." unique_id=551469125 groups=["Crashable"]]
+position = Vector2(-16, -16)
+collision_layer = 2
+collision_mask = 7
+
+[node name="Pebble" type="Sprite2D" parent="Pebble3" unique_id=1090938629]
+texture = ExtResource("4_fn5hd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pebble3" unique_id=2051230398]
+shape = SubResource("RectangleShape2D_nxi2w")
+
+[node name="Shadow" parent="Pebble3" unique_id=107783433 node_paths=PackedStringArray("sprite") instance=ExtResource("3_6da33")]
+sprite = NodePath("../Pebble")
+length = 4
+
+[node name="Pebble4" type="AnimatableBody2D" parent="." unique_id=2008250620 groups=["Crashable"]]
+position = Vector2(-16, -16)
+collision_layer = 2
+collision_mask = 7
+
+[node name="Pebble" type="Sprite2D" parent="Pebble4" unique_id=375415415]
+texture = ExtResource("4_fn5hd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pebble4" unique_id=1518201570]
+shape = SubResource("RectangleShape2D_nxi2w")
+
+[node name="Shadow" parent="Pebble4" unique_id=806681246 node_paths=PackedStringArray("sprite") instance=ExtResource("3_6da33")]
+sprite = NodePath("../Pebble")
+length = 4
+
+[node name="PebblePath" type="Path2D" parent="." unique_id=1398882928]
+curve = SubResource("Curve2D_5eag2")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="PebblePath" unique_id=2027643344]
+position = Vector2(16, 16)
+rotation = -1.5707964

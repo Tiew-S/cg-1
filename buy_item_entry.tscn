@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://db8u2ntn0srik"]
+
+[ext_resource type="Script" uid="uid://plu1kdep3ol7" path="res://buy_item_entry.gd" id="1_e25be"]
+[ext_resource type="Texture2D" uid="uid://bog4qfdtb2mhu" path="res://assets/ui/buy_button.png" id="2_7vl6p"]
+[ext_resource type="Texture2D" uid="uid://cxfqw2j15nrgl" path="res://assets/ui/buy_button_disabled.png" id="3_f0uyv"]
+[ext_resource type="FontFile" uid="uid://10d1f7ebuwv1" path="res://assets/ui/cg-1-num-font.fnt" id="4_tocli"]
+[ext_resource type="Texture2D" uid="uid://xucjbaqlcfdg" path="res://assets/items/fuel.png" id="5_m5ncb"]
+[ext_resource type="Texture2D" uid="uid://jdx7bmhuuo5j" path="res://assets/ui/check.png" id="6_7vl6p"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dc30c"]
+font = ExtResource("4_tocli")
+font_size = 12
+font_color = Color(0.99607843, 0.68235296, 0.20392157, 1)
+
+[node name="BuyItemEntry" type="Node2D" unique_id=1091219122]
+script = ExtResource("1_e25be")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1636285693]
+offset_left = -23.0
+offset_right = -10.0
+offset_bottom = 8.0
+texture_normal = ExtResource("2_7vl6p")
+texture_pressed = ExtResource("2_7vl6p")
+texture_hover = ExtResource("2_7vl6p")
+texture_disabled = ExtResource("3_f0uyv")
+texture_focused = ExtResource("2_7vl6p")
+
+[node name="PriceLabel" type="Label" parent="." unique_id=101390447]
+offset_left = -64.0
+offset_top = 1.0
+offset_right = -24.0
+offset_bottom = 24.0
+text = "25$"
+label_settings = SubResource("LabelSettings_dc30c")
+horizontal_alignment = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=805776790]
+position = Vector2(-8, 0)
+texture = ExtResource("5_m5ncb")
+centered = false
+
+[node name="Check" type="Sprite2D" parent="." unique_id=1795806678]
+visible = false
+position = Vector2(-14, 4)
+texture = ExtResource("6_7vl6p")

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://pxkuj4m5vhpj"]
+
+[ext_resource type="Script" uid="uid://ds6u5ipfvn2fe" path="res://speed.gd" id="1_64vc4"]
+[ext_resource type="Texture2D" uid="uid://dfq81x8kvyiub" path="res://assets/items/speed.png" id="2_njrtm"]
+[ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_ntifo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epnrr"]
+size = Vector2(10, 10)
+
+[node name="Speed" type="Area2D" unique_id=1241289320]
+script = ExtResource("1_64vc4")
+score = 15
+delay = 5.0
+metadata/_custom_type_script = "uid://btyk485o4tvyh"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=555869051]
+texture = ExtResource("2_njrtm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2580623]
+shape = SubResource("RectangleShape2D_epnrr")
+
+[node name="Shadow" parent="." unique_id=1269196839 node_paths=PackedStringArray("sprite") instance=ExtResource("3_ntifo")]
+sprite = NodePath("../Sprite2D")
+length = 2

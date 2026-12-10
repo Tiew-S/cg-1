@@ -24,4 +24,5 @@ func attack():
 			$Aim.visible = !$Aim.visible
 			await get_tree().create_timer(0.05).timeout
 		$Aim.visible = false
+		Global.game.camera.trauma = 2.0;
 		self.velocity = (player_global_pos - self.global_position).normalized() * speed

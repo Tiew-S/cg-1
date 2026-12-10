@@ -11,12 +11,11 @@ config_version=5
 [application]
 
 config/name="cg1"
-run/main_scene="uid://yks3a3yce353"
+run/main_scene="uid://c2mja6i825dnw"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/use_filter=false
 boot_splash/image="uid://dd32yphdcxgg0"
 config/icon="res://icon.svg"
-boot_splash/minimum_display_time=3000
 
 [autoload]
 
@@ -27,6 +26,10 @@ Global="*uid://dvln85l34bjsx"
 window/size/viewport_width=128
 window/size/viewport_height=128
 window/stretch/mode="viewport"
+
+[global_group]
+
+Crashable=""
 
 [input]
 

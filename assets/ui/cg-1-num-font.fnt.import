@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://10d1f7ebuwv1"
+path="res://.godot/imported/cg-1-num-font.fnt-29791a226d55404a33628bde116f9f0c.fontdata"
+
+[deps]
+
+source_file="res://assets/ui/cg-1-num-font.fnt"
+dest_files=["res://.godot/imported/cg-1-num-font.fnt-29791a226d55404a33628bde116f9f0c.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

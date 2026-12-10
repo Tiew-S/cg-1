@@ -2,19 +2,18 @@
 
 [ext_resource type="Script" uid="uid://k2jpdcfosb6h" path="res://column.gd" id="1_so666"]
 [ext_resource type="PackedScene" uid="uid://fam41qbr2vjj" path="res://square_trail.tscn" id="2_epfla"]
-[ext_resource type="Texture2D" uid="uid://dgklm2kohtbl8" path="res://column.png" id="2_so666"]
+[ext_resource type="Texture2D" uid="uid://dgklm2kohtbl8" path="res://assets/enemy/column.png" id="2_so666"]
 [ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_epfla"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_so666"]
 size = Vector2(16, 16)
 
-[node name="Column" type="CharacterBody2D" unique_id=1109016351 node_paths=PackedStringArray("square_trail", "visual", "collisions")]
+[node name="Column" type="CharacterBody2D" unique_id=1109016351 node_paths=PackedStringArray("square_trail", "collisions") groups=["Crashable"]]
 collision_layer = 2
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_so666")
 square_trail = NodePath("Visual/SquareTrail")
-visual = NodePath("Visual")
 collisions = [NodePath("CollisionShape2D")]
 metadata/_custom_type_script = "uid://bk8gjgdiauwms"
 
@@ -29,6 +28,7 @@ default_color = Color(1, 0, 0.26666668, 1)
 [node name="Visual" type="Node2D" parent="." unique_id=255893163]
 
 [node name="SquareTrail" parent="Visual" unique_id=1917114423 instance=ExtResource("2_epfla")]
+z_index = -5
 color = Color(0.70980394, 0.3137255, 0.53333336, 1)
 
 [node name="Shadow" parent="Visual" unique_id=1269196839 node_paths=PackedStringArray("sprite") instance=ExtResource("3_epfla")]
