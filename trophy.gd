@@ -1,4 +1,5 @@
 extends Area2D
+class_name Trophy
 
 var spawned = false
 @onready var pebbles = [
@@ -8,23 +9,23 @@ var spawned = false
 	$Pebble4,
 ]
 @export var pebble_speed: float = 100.;
-var velocity: Vector2 = Vector2.ZERO
+var velocity: Vector2 = Vector2.ZERO;
 
 func _ready() -> void:
-	var collisions = [
-		$CollisionShape2D,
-		$Pebble/CollisionShape2D,
-		$Pebble2/CollisionShape2D,
-		$Pebble3/CollisionShape2D,
-		$Pebble4/CollisionShape2D
-	]
-	collisions.map(func(c: CollisionShape2D): c.disabled = true)
-	visible = false
-	for i in range(25):
-		visible = !visible
-		await get_tree().create_timer(0.05).timeout
-	visible = true
-	collisions.map(func(c: CollisionShape2D): c.disabled = false)
+	#var collisions = [
+		#$CollisionShape2D,
+		#$Pebble/CollisionShape2D,
+		#$Pebble2/CollisionShape2D,
+		#$Pebble3/CollisionShape2D,
+		#$Pebble4/CollisionShape2D
+	#]
+	#collisions.map(func(c: C
+	#for i in range(25)ollisionShape2D): c.disabled = true)
+	#visible = false:
+		#visible = !visible
+		#await get_tree().create_timer(0.05).timeout
+	#visible = true
+	#collisions.map(func(c: CollisionShape2D): c.disabled = false)
 	spawned = true
 	
 var time: float = 0.0;

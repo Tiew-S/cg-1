@@ -2,8 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cx2yu54bm1nd3" path="res://square_trail.gd" id="1_3jcms"]
 
-[node name="SquareTrail" type="Node2D" unique_id=1917114423]
+[node name="SquareTrail" type="Node2D" unique_id=1917114423 node_paths=PackedStringArray("square_1", "square_2", "connector_top", "connector_right", "connector_bottom", "connector_left")]
 script = ExtResource("1_3jcms")
+square_1 = NodePath("Square1")
+square_2 = NodePath("Square2")
+connector_top = NodePath("ConnectorTop")
+connector_right = NodePath("ConnectorRight")
+connector_bottom = NodePath("ConnectorBottom")
+connector_left = NodePath("ConnectorLeft")
 
 [node name="Square1" type="Polygon2D" parent="." unique_id=1667287577]
 polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)

@@ -35,7 +35,8 @@ func _process(delta: float) -> void:
 			for i in range(15):
 				$Sprite2D.visible = !$Sprite2D.visible
 				$Shadow.visible = !$Sprite2D.visible
-				await get_tree().create_timer(0.05).timeout
+				if get_tree():
+					await get_tree().create_timer(0.05).timeout
 
 			$CollisionShape2D.disabled = false
 			$Sprite2D.visible = true

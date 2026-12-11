@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://wc83hbdch1jw"]
+
+[ext_resource type="Script" uid="uid://djbh7wufj8tpe" path="res://bullet.gd" id="1_v8qja"]
+[ext_resource type="PackedScene" uid="uid://fam41qbr2vjj" path="res://square_trail.tscn" id="2_v8qja"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8qja"]
+size = Vector2(8, 8)
+
+[sub_resource type="Gradient" id="Gradient_t4vbm"]
+resource_local_to_scene = true
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.004032258, 0.008064516)
+colors = PackedColorArray(1, 1, 1, 0, 0.9098039, 0.7176471, 0.5882353, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2b2rl"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_t4vbm")
+width = 12
+height = 12
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_t4vbm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ExplosionSprite:texture:gradient:offsets")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedFloat32Array(0, 0.004032258, 0.008064516)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Polygon2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SquareTrail:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_2b2rl"]
+resource_name = "explode"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ExplosionSprite:texture:gradient:offsets")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [PackedFloat32Array(0, 0.004032258, 0.008064516), PackedFloat32Array(0, 0.004032258, 1.001), PackedFloat32Array(0, 1.001, 1.001)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Polygon2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SquareTrail:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b7duk"]
+_data = {
+&"RESET": SubResource("Animation_t4vbm"),
+&"explode": SubResource("Animation_2b2rl")
+}
+
+[node name="Bullet" type="Area2D" unique_id=864175474]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_v8qja")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763142983]
+visible = false
+shape = SubResource("RectangleShape2D_v8qja")
+
+[node name="ExplosionSprite" type="Sprite2D" parent="." unique_id=403552512]
+texture = SubResource("GradientTexture2D_2b2rl")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1268441010]
+libraries/ = SubResource("AnimationLibrary_b7duk")
+
+[node name="SquareTrail" parent="." unique_id=1917114423 instance=ExtResource("2_v8qja")]
+square_size = 8.0
+color = Color(0.9647059, 0.45882353, 0.47843137, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=911790635]
+color = Color(0.9098039, 0.7176471, 0.5882353, 1)
+polygon = PackedVector2Array(-3, -3, 3, -3, 3, 3, -3, 3)

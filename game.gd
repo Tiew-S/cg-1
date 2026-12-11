@@ -10,11 +10,13 @@ var game_over: bool = false;
 const COLUMN = preload("uid://cvl5e1k2k6m6d")
 const DISC = preload("uid://bd3vh3xxehnuk")
 const BOMB = preload("uid://d2fjylqg30cm1")
+const URCHIN = preload("uid://b7j610qw4g1dy")
 
 const ENEMIES = [
 	COLUMN,
 	DISC,
-	BOMB
+	BOMB,
+	URCHIN
 ]
 
 func _init() -> void:
@@ -56,8 +58,8 @@ func spawn(object: Node2D):
 		randi_range(8, 120),
 		randi_range(8, 120)
 	)
-	if player:
-		while (spawn_pos - player.global_position).length() < 24:
+	if player && object is Trophy:
+		while (spawn_pos - player.global_position).length() < 48:
 			spawn_pos = Vector2(
 				randi_range(8, 120),
 				randi_range(8, 120)

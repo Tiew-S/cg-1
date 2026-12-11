@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://b7j610qw4g1dy"]
+
+[ext_resource type="Script" uid="uid://cfinx0y2gqugb" path="res://urchin.gd" id="1_djnft"]
+[ext_resource type="Texture2D" uid="uid://1hypxa4xpoht" path="res://assets/enemy/urchin.png" id="2_djnft"]
+[ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_sfefg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pi8hj"]
+size = Vector2(16, 16)
+
+[sub_resource type="Gradient" id="Gradient_djnft"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.004032258, 0.008064516)
+colors = PackedColorArray(1, 1, 1, 0, 0.9098039, 0.7176471, 0.5882353, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dc30c"]
+gradient = SubResource("Gradient_djnft")
+width = 24
+height = 24
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_jn8l3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Urchin:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ExplosionSprite:texture:gradient:offsets")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedFloat32Array(0, 0.004032258, 0.008064516)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shadow:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_sfefg"]
+resource_name = "explode"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Urchin:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ExplosionSprite:texture:gradient:offsets")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 1.1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [PackedFloat32Array(0, 0.004032258, 0.008064516), PackedFloat32Array(0, 0.004032258, 1.001), PackedFloat32Array(0, 1.001, 1.001)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shadow:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j3cdh"]
+_data = {
+&"RESET": SubResource("Animation_jn8l3"),
+&"explode": SubResource("Animation_sfefg")
+}
+
+[node name="Urchin" type="CharacterBody2D" unique_id=1934608358 groups=["Crashable"]]
+collision_layer = 2
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_djnft")
+metadata/_custom_type_script = "uid://bk8gjgdiauwms"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=545838814]
+shape = SubResource("RectangleShape2D_pi8hj")
+
+[node name="Visual" type="Node2D" parent="." unique_id=647152650]
+
+[node name="Urchin" type="Sprite2D" parent="Visual" unique_id=255535523]
+texture = ExtResource("2_djnft")
+
+[node name="Shadow" parent="Visual" unique_id=1269196839 node_paths=PackedStringArray("sprite") instance=ExtResource("3_sfefg")]
+sprite = NodePath("../Urchin")
+
+[node name="ExplosionSprite" type="Sprite2D" parent="Visual" unique_id=1471211829]
+texture = SubResource("GradientTexture2D_dc30c")
+
+[node name="ExplodeAnimation" type="AnimationPlayer" parent="." unique_id=1193086209]
+root_node = NodePath("../Visual")
+libraries/ = SubResource("AnimationLibrary_j3cdh")
