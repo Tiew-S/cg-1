@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://10d1f7ebuwv1" path="res://assets/ui/cg-1-num-font.fnt" id="1_5a7tw"]
 [ext_resource type="Script" uid="uid://durlf2cf30t58" path="res://game_lobby.gd" id="1_b4qq5"]
 [ext_resource type="Texture2D" uid="uid://qgswwdxnxhpd" path="res://assets/ui/play_button.png" id="2_cin8x"]
+[ext_resource type="Texture2D" uid="uid://dqqxjeqrt44go" path="res://assets/other/lobby_bg.png" id="2_k0g6l"]
 [ext_resource type="Texture2D" uid="uid://b68y5k6kh4ls5" path="res://assets/ui/coin.png" id="4_b81gw"]
 [ext_resource type="PackedScene" uid="uid://db8u2ntn0srik" path="res://buy_item_entry.tscn" id="5_vnjb5"]
 [ext_resource type="Texture2D" uid="uid://xucjbaqlcfdg" path="res://assets/items/fuel.png" id="6_8xydk"]
@@ -18,6 +19,10 @@ font_color = Color(0.99607843, 0.68235296, 0.20392157, 1)
 
 [node name="GameLobby" type="Node2D" unique_id=809914513]
 script = ExtResource("1_b4qq5")
+
+[node name="LobbyBg" type="Sprite2D" parent="." unique_id=313253937]
+position = Vector2(64, 64)
+texture = ExtResource("2_k0g6l")
 
 [node name="PlayButton" type="TextureButton" parent="." unique_id=336143515]
 offset_left = 5.0

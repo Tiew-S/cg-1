@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://fam41qbr2vjj" path="res://square_trail.tscn" id="2_epfla"]
 [ext_resource type="Texture2D" uid="uid://dgklm2kohtbl8" path="res://assets/enemy/column.png" id="2_so666"]
 [ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_epfla"]
+[ext_resource type="AudioStream" uid="uid://dfuhhrsdr571w" path="res://assets/enemy/column_laser.wav" id="5_s16ru"]
+[ext_resource type="AudioStream" uid="uid://bhki73r4gcg5" path="res://assets/enemy/column_slide.wav" id="6_nrlhv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_so666"]
 size = Vector2(16, 16)
@@ -41,5 +43,14 @@ texture = ExtResource("2_so666")
 [node name="AttackTimer" type="Timer" parent="." unique_id=1768859514]
 wait_time = 3.0
 autostart = true
+
+[node name="ColumnLaser" type="AudioStreamPlayer" parent="." unique_id=737092026]
+stream = ExtResource("5_s16ru")
+volume_db = -5.0
+pitch_scale = 0.8
+
+[node name="ColumnSlide" type="AudioStreamPlayer" parent="." unique_id=1817425325]
+stream = ExtResource("6_nrlhv")
+volume_db = -5.0
 
 [connection signal="timeout" from="AttackTimer" to="." method="attack"]

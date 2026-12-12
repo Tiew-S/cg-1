@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cfinx0y2gqugb" path="res://urchin.gd" id="1_djnft"]
 [ext_resource type="Texture2D" uid="uid://1hypxa4xpoht" path="res://assets/enemy/urchin.png" id="2_djnft"]
 [ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_sfefg"]
+[ext_resource type="AudioStream" uid="uid://cf28j3jtgri5k" path="res://assets/enemy/urchin_shoot.wav" id="4_jn8l3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pi8hj"]
 size = Vector2(16, 16)
@@ -129,3 +130,6 @@ texture = SubResource("GradientTexture2D_dc30c")
 [node name="ExplodeAnimation" type="AnimationPlayer" parent="." unique_id=1193086209]
 root_node = NodePath("../Visual")
 libraries/ = SubResource("AnimationLibrary_j3cdh")
+
+[node name="UrchinShoot" type="AudioStreamPlayer" parent="." unique_id=1941653633]
+stream = ExtResource("4_jn8l3")

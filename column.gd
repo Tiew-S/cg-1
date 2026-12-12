@@ -19,10 +19,14 @@ func attack():
 	if spawned && Global.game.player:
 		var player_global_pos = Global.game.player.global_position
 		$Aim.visible = false
+		$ColumnLaser.pitch_scale = randf_range(0.9, 1.1)
 		for i in range(5):
+			$ColumnLaser.play()
 			$Aim.points = [Vector2.ZERO, (player_global_pos - self.global_position + Vector2(randf()-0.5, randf()-0.5)*30)*300]
 			$Aim.visible = !$Aim.visible
 			await get_tree().create_timer(0.05).timeout
 		$Aim.visible = false
 		Global.game.camera.trauma = 2.0;
 		self.velocity = (player_global_pos - self.global_position).normalized() * speed
+		$ColumnSlide.pitch_scale = randf_range(0.9, 1.1)
+		$ColumnSlide.play()

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ds6u5ipfvn2fe" path="res://speed.gd" id="1_64vc4"]
 [ext_resource type="Texture2D" uid="uid://dfq81x8kvyiub" path="res://assets/items/speed.png" id="2_njrtm"]
 [ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_ntifo"]
+[ext_resource type="AudioStream" uid="uid://xeyqtt8niv6m" path="res://assets/items/item_pickup.wav" id="4_njrtm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_epnrr"]
 size = Vector2(10, 10)
@@ -22,3 +23,6 @@ shape = SubResource("RectangleShape2D_epnrr")
 [node name="Shadow" parent="." unique_id=1269196839 node_paths=PackedStringArray("sprite") instance=ExtResource("3_ntifo")]
 sprite = NodePath("../Sprite2D")
 length = 2
+
+[node name="ItemPickup" type="AudioStreamPlayer" parent="." unique_id=919354099]
+stream = ExtResource("4_njrtm")

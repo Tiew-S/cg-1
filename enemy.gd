@@ -15,3 +15,7 @@ func _ready() -> void:
 	visible = true
 	collisions.map(func(c: CollisionShape2D): c.disabled = false)
 	spawned = true
+	spawn()
+
+func spawn() -> void:
+	pass

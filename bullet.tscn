@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://djbh7wufj8tpe" path="res://bullet.gd" id="1_v8qja"]
 [ext_resource type="PackedScene" uid="uid://fam41qbr2vjj" path="res://square_trail.tscn" id="2_v8qja"]
+[ext_resource type="AudioStream" uid="uid://cegjrrjhoxqbd" path="res://assets/enemy/bullet_hit.wav" id="3_t4vbm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v8qja"]
 size = Vector2(8, 8)
@@ -127,3 +128,6 @@ color = Color(0.9647059, 0.45882353, 0.47843137, 1)
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=911790635]
 color = Color(0.9098039, 0.7176471, 0.5882353, 1)
 polygon = PackedVector2Array(-3, -3, 3, -3, 3, 3, -3, 3)
+
+[node name="BulletHit" type="AudioStreamPlayer" parent="." unique_id=223264624]
+stream = ExtResource("3_t4vbm")

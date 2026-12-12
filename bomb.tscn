@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://756y26anax4o" path="res://assets/enemy/bomb.png" id="2_6w74q"]
 [ext_resource type="Texture2D" uid="uid://cjsyxpkbo3288" path="res://assets/enemy/explosion_warning.png" id="2_bwkwj"]
 [ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_bwkwj"]
+[ext_resource type="AudioStream" uid="uid://ci6e37t4n8fh6" path="res://assets/enemy/bomb_explode.wav" id="5_bwkwj"]
+[ext_resource type="AudioStream" uid="uid://b3ddlnncasx1g" path="res://assets/enemy/bomb_warning.wav" id="6_apr5j"]
+[ext_resource type="AudioStream" uid="uid://cegjrrjhoxqbd" path="res://assets/enemy/bullet_hit.wav" id="6_fy0rd"]
 
 [sub_resource type="Gradient" id="Gradient_6w74q"]
 interpolation_mode = 1
@@ -80,6 +83,18 @@ tracks/4/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BombWarning:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_fy0rd"]
 resource_name = "explode"
@@ -144,6 +159,18 @@ tracks/4/keys = {
 "update": 1,
 "values": [true, false, true, false, true, false, true, false, true, false, true, false, true, false]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BombWarning:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.1, 0.3, 0.5, 0.6, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, true, true, true, true, true, true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_apr5j"]
 _data = {
@@ -154,11 +181,10 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ugjkb"]
 size = Vector2(64, 64)
 
-[node name="Bomb" type="CharacterBody2D" unique_id=857716194 node_paths=PackedStringArray("visual", "collisions")]
+[node name="Bomb" type="CharacterBody2D" unique_id=857716194 node_paths=PackedStringArray("collisions")]
 collision_layer = 2
 collision_mask = 7
 script = ExtResource("1_nfxiy")
-visual = NodePath("Visuals")
 collisions = [NodePath("CollisionShape2D")]
 next_spawn_delay = 1.0
 metadata/_custom_type_script = "uid://bk8gjgdiauwms"
@@ -190,3 +216,14 @@ libraries/ = SubResource("AnimationLibrary_apr5j")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionArea" unique_id=146367118]
 scale = Vector2(1e-05, 1e-05)
 shape = SubResource("RectangleShape2D_ugjkb")
+
+[node name="BombExplode" type="AudioStreamPlayer" parent="." unique_id=469992977]
+stream = ExtResource("5_bwkwj")
+volume_db = -10.0
+
+[node name="BombWarning" type="AudioStreamPlayer" parent="." unique_id=1242047202]
+stream = ExtResource("6_apr5j")
+volume_db = -5.0
+
+[node name="BulletHit" type="AudioStreamPlayer" parent="." unique_id=929930301]
+stream = ExtResource("6_fy0rd")

@@ -21,6 +21,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	for b in get_overlapping_bodies():
 		if b is Player && !collected_flag:
+			$ItemPickup.pitch_scale = randf_range(0.7, 1.5)
+			$ItemPickup.play()
 			collected_flag = true
 			Global.game.score += score
 			collect(b)

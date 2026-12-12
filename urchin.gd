@@ -8,6 +8,8 @@ func _physics_process(delta: float) -> void:
 		if !anim_played_flag:
 			anim_played_flag = true;
 			$CollisionShape2D.disabled = true
+			$UrchinShoot.pitch_scale = randf_range(0.9, 1.1)
+			$UrchinShoot.play()
 			$ExplodeAnimation.play("explode")
 			await get_tree().create_timer(0.1).timeout
 			for i in range(8):

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bwlw4qxcx1lah" path="res://fuel.gd" id="1_u4qh6"]
 [ext_resource type="Texture2D" uid="uid://xucjbaqlcfdg" path="res://assets/items/fuel.png" id="2_ila7f"]
 [ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_3fscg"]
+[ext_resource type="AudioStream" uid="uid://xeyqtt8niv6m" path="res://assets/items/item_pickup.wav" id="4_ila7f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ryrav"]
 size = Vector2(10, 10)
@@ -21,3 +22,6 @@ shape = SubResource("RectangleShape2D_ryrav")
 [node name="Shadow" parent="." unique_id=1269196839 node_paths=PackedStringArray("sprite") instance=ExtResource("3_3fscg")]
 sprite = NodePath("../Sprite2D")
 length = 2
+
+[node name="ItemPickup" type="AudioStreamPlayer" parent="." unique_id=181655971]
+stream = ExtResource("4_ila7f")

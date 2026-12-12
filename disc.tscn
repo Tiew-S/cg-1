@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dwr57ra0bo2rw" path="res://disc.gd" id="1_y4gon"]
 [ext_resource type="Texture2D" uid="uid://pk0b1ddjrtv7" path="res://assets/enemy/disc.png" id="2_y4gon"]
 [ext_resource type="PackedScene" uid="uid://clw6inewf34hx" path="res://shadow.tscn" id="3_3kgxp"]
+[ext_resource type="AudioStream" uid="uid://cb7y15jqo5jcg" path="res://assets/enemy/disc.wav" id="4_3kgxp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pi8hj"]
 size = Vector2(16, 16)
@@ -27,3 +28,7 @@ texture = ExtResource("2_y4gon")
 [node name="Shadow" parent="Visual" unique_id=1269196839 node_paths=PackedStringArray("sprite") instance=ExtResource("3_3kgxp")]
 sprite = NodePath("../Disc")
 length = 4
+
+[node name="DiscSound" type="AudioStreamPlayer" parent="." unique_id=686966510]
+stream = ExtResource("4_3kgxp")
+volume_db = -5.0
